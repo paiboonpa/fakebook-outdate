@@ -1,34 +1,35 @@
 import React from 'react'
-import { Row, Col, Form, Icon, Input, Button } from 'antd';
+import { Row, Col, Form, Input, Button } from 'antd';
 import logo from '../../images/logo.png'
 import { connect } from 'react-redux'
 import { login } from '../../redux/actions/actions'
 import { Link } from 'react-router-dom';
 
 class Login extends React.Component {
-  handleSubmit = (e) => {
-    e.preventDefault();
-    this.props.form.validateFieldsAndScroll(async (err, values) => {
-      if (!err) {
-        const formData = new FormData();
-        formData.append('login_username', document.getElementById('login_username').value);
-        formData.append('login_password', document.getElementById('login_password').value);
-        try {
-          const response = await fetch('http://localhost/secure-code/cors2.php', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include'
-          })
-          alert(await response.text());
-        } catch (e) {
-          console.error(e);
-        }
-      }
-    });
-  }
+  formRef = React.createRef(); // Create a ref for the form instance
+
+  // Changed from handleSubmit to onFinish
+  // onFinish receives form values directly
+  onFinish = async (values) => {
+    const formData = new FormData();
+    // Use values from onFinish callback instead of document.getElementById
+    formData.append('login_username', values.username);
+    formData.append('login_password', values.password);
+    try {
+      const response = await fetch('http://localhost/secure-code/cors2.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+      })
+      alert(await response.text());
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
   render() {
-    const { getFieldDecorator } = this.props.form;
+    // getFieldDecorator is no longer used
+    // const { getFieldDecorator } = this.props.form;
 
     return (
       <div>
@@ -37,26 +38,31 @@ class Login extends React.Component {
             <img src={logo} alt="Logo Fakebook" style={{ width: '100%', paddingLeft: '24px', paddingRight: '24px', maxWidth: '400px' }}></img>
           </Col>
           <Col md={8} sm={12} xs={24}>
-            <Form onSubmit={this.handleSubmit} className="login-form" style={{ maxWidth: '400px', width: '100%' }}>
-              <Form.Item label="Username">
-                {getFieldDecorator('username', {
-                  rules: [
-                    {
-                      required: true,
-                      message: 'Please input your nickname!'
-                    }
-                  ],
-                })(<Input />)}
+            {/* Updated Form tag with ref and onFinish. Removed onSubmit */}
+            <Form ref={this.formRef} onFinish={this.onFinish} className="login-form" style={{ maxWidth: '400px', width: '100%' }}>
+              <Form.Item
+                label="Username"
+                name="username" // Replaces getFieldDecorator ID
+                rules={[       // Replaces getFieldDecorator rules
+                  {
+                    required: true,
+                    message: 'Please input your nickname!'
+                  }
+                ]}
+              >
+                <Input /> {/* Input field directly */}
               </Form.Item>
-              <Form.Item label="Password">
-                {getFieldDecorator('password', {
-                  rules: [
-                    {
-                      required: true,
-                      message: 'Please input your password!',
-                    }
-                  ],
-                })(<Input.Password />)}
+              <Form.Item
+                label="Password"
+                name="password" // Replaces getFieldDecorator ID
+                rules={[       // Replaces getFieldDecorator rules
+                  {
+                    required: true,
+                    message: 'Please input your password!',
+                  }
+                ]}
+              >
+                <Input.Password /> {/* Input.Password field directly */}
               </Form.Item>
               <Row>
                 <Col span={12}>
@@ -88,5 +94,5 @@ const mapDispatchToProps = {
   login: login
 }
 
-const LoginForm = Form.create({ name: 'login' })(Login);
-export default connect(null, mapDispatchToProps)(LoginForm)
+// const LoginForm = Form.create({ name: 'login' })(Login); // Removed Form.create
+export default connect(null, mapDispatchToProps)(Login) // Export Login directly
