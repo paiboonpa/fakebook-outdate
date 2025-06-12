@@ -1,0 +1,32 @@
+
+> final-project-codecamp@0.1.0 build
+> NODE_OPTIONS=--openssl-legacy-provider react-scripts build
+
+Creating an optimized production build...
+Compiled with warnings.
+
+./src/components/routes/PrivateRoute.js
+  Line 36:26:  Expected '===' and instead saw '=='  eqeqeq
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+File sizes after gzip:
+
+  227.78 KB  build/static/js/2.1f07bdf2.chunk.js
+  2.65 KB    build/static/js/main.d62e98eb.chunk.js
+  786 B      build/static/js/runtime-main.7a0f2bb7.js
+  280 B      build/static/css/main.34de6062.chunk.css
+
+The project was built assuming it is hosted at /.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+You may serve it with a static server:
+
+  npm install -g serve
+  serve -s build
+
+Find out more about deployment here:
+
+  bit.ly/CRA-deploy
