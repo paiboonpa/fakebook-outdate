@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "antd": "^3.25.1",
+    "@ant-design/compatible": "^5.1.2",
+    "@ant-design/icons": "^6.0.0",
+    "@ant-design/pro-components": "^2.8.9",
+    "antd": "^5.0.0",
     "axios": "^0.19.0",
     "jwt-decode": "^2.2.0",
     "react": "^16.12.0",
