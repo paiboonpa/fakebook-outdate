@@ -33,7 +33,7 @@ class PrivateRoute extends Component {
             key={route.url}
           />
         )}
-        {this.props.role == "guest" ? <Redirect to='/login' /> : null}
+        {this.props.role === "guest" ? <Redirect to='/login' /> : null}
       </>
     )
   }
