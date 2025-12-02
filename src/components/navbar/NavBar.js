@@ -1,74 +1,73 @@
-import React, { Component } from 'react'
-import { Row, Col, Button, Avatar, Dropdown, Menu } from 'antd'
-import { Link, withRouter } from 'react-router-dom';
-import { connect } from 'react-redux'
-import { logout } from '../../redux/actions/actions'
-import logo from '../../images/logo.png'
+import React from 'react';
+import { Row, Col, Button, Avatar, Dropdown } from 'antd';
+import { Link, useNavigate } from 'react-router-dom';
+import { connect } from 'react-redux';
+import { logout } from '../../redux/actions/actions';
+import logo from '../../images/logo.png';
 
-class NavBar extends Component {
-  handleLogout = () => {
-    this.props.logout()
-    this.props.history.push('/')
+const NavBar = ({ user, logout }) => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
     window.location.reload(true);
-  }
+  };
 
-  render() {
-    const menu = (
-      <Menu>
-        <Menu.Item>
-          <Link to="/friends">
-            ดูรายชื่อเพื่อน
-          </Link>
-        </Menu.Item>
-        <Menu.Item>
-          <Link to="/changepassword">
-            เปลี่ยนรหัสผ่าน
-          </Link>
-        </Menu.Item>
-        <Menu.Item>
-          <Link onClick={() => this.handleLogout()} to='#'>
+  const menu = {
+    items: [
+      {
+        key: '1',
+        label: <Link to="/friends">ดูรายชื่อเพื่อน</Link>,
+      },
+      {
+        key: '2',
+        label: <Link to="/changepassword">เปลี่ยนรหัสผ่าน</Link>,
+      },
+      {
+        key: '3',
+        label: (
+          <a onClick={handleLogout} href="#">
             ออกจากระบบ
-          </Link>
-        </Menu.Item>
-      </Menu>
-    );
+          </a>
+        ),
+      },
+    ],
+  };
 
-    return (
-      <Row style={{ height: '100%' }} type="flex" align="middle">
-        <Col span={4} style={{ height: '100%' }} type="flex" align="end">
-          <Link to="/">
-            <img src={logo} alt="Logo Fakebook" style={{ height: '5vh' }} />
-          </Link>
-        </Col>
-        <Col span={20}>
-          <Row type="flex" justify="end">
-            <Col span={4} type="flex" align="end">
-              <Avatar
-                src={this.props.user.profilePic}
-              />
+  return (
+    <Row style={{ height: '100%' }} align="middle">
+      <Col span={4} style={{ height: '100%' }}>
+        <Link to="/">
+          <img src={logo} alt="Logo Fakebook" style={{ height: '5vh' }} />
+        </Link>
+      </Col>
+      <Col span={20}>
+        <Row justify="end">
+          <Col>
+            <Avatar src={user.profilePic} />
+          </Col>
+          <Dropdown menu={menu}>
+            <Col>
+              <Link to="/my-profile">
+                <Button type="link">{user.name}</Button>
+              </Link>
             </Col>
-            <Dropdown overlay={menu}>
-              <Col span={6} type="flex" align="start">
-                <Link to="/my-profile">
-                  <Button type="link">{this.props.user.name}</Button>
-                </Link>
-              </Col>
-            </Dropdown>
-          </Row>
-        </Col>
-      </Row>
-    )
-  }
-}
+          </Dropdown>
+        </Row>
+      </Col>
+    </Row>
+  );
+};
 
 const mapStateToProps = (state) => {
   return {
-    user: state.user
-  }
-}
+    user: state.user,
+  };
+};
 
 const mapDispatchToProps = {
-  logout: logout
-}
+  logout: logout,
+};
 
-export default withRouter(connect(mapStateToProps, mapDispatchToProps)(NavBar))
+export default connect(mapStateToProps, mapDispatchToProps)(NavBar);
